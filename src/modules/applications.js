@@ -11,6 +11,9 @@ import {
   TextInputStyle,
 } from 'discord.js';
 import { UserError, eph, fetchChannel, requireAdmin, requireStaff } from '../util.js';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
 
 const command = new SlashCommandBuilder()
   .setName('postulaciones')
