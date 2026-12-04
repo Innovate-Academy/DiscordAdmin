@@ -42,4 +42,9 @@ jobs:
             fail=1
           fi
 
+          if git ls-files | grep -E '(^|/)\.env$'; then
+            echo "::error::Tracked .env file found; remove it and rotate its secrets"
+            fail=1
+          fi
+
           exit $fail
