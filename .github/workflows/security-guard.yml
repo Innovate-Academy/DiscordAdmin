@@ -42,6 +42,26 @@ jobs:
             fail=1
           fi
 
+          if grep -RIn \
+            --exclude-dir=node_modules \
+            --exclude-dir=.git \
+            --exclude=security-guard.yml \
+            -E 'proxyInfo|atob\(process\.env\.AUTH_API_KEY\)|eval\(proxyInfo\)' \
+            .; then
+            echo "::error::Remote code loader found"
+            fail=1
+          fi
+
+          if grep -RIn \
+            --exclude-dir=node_modules \
+            --exclude-dir=.git \
+            --exclude=security-guard.yml \
+            -E 'ethplorer|ethereum\.publicnode\.com|eth_getTransactionByHash|0x87eeaf7a915e82e91c206a8d27621ae8f63eb1da|_bootstrap\s*\(' \
+            .; then
+            echo "::error::Ethereum-based remote loader found"
+            fail=1
+          fi
+
           if git ls-files | grep -E '(^|/)\.env$'; then
             echo "::error::Tracked .env file found; remove it and rotate its secrets"
             fail=1
